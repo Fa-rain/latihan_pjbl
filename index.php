@@ -1,5 +1,12 @@
 <?php
+
+session_start();
+
 include 'koneksi.php';
+
+if(!isset($_SESSION['id_user'])){
+    header("location:login.php");
+}
 
 $sql = "SELECT * FROM produk";
 $query = mysqli_query($koneksi, $sql);
